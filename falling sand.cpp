@@ -41,3 +41,21 @@ int main() {
         grid[y][panjang - 1] = '|';
     }
     for (int x = 0; x < panjang; x++) grid[lebar - 1][x] = '=';
+
+
+	
+for(int y = 0; y < lebar; y++){
+for(int x = 0; x < panjang; x++){
+if(grid[y][x] == 'o'|| grid[y][x] == ''||grid[y][x] == '|'||grid [y][x] == '='){
+setconsoletextattribute(hconsole,warnagrid[y][x]);
+cout << grid[y][x];
+}
+}
+cout << endl;
+}
+setconsoletextattribute(hconsole,7);
+cout << endl << "Kalo udah teken ctrl + C" << endl;
+this_thread::sleep_for(chrono::milliseconds(10));
+}
+return 0;
+}
