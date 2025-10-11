@@ -41,7 +41,58 @@ int main() {
         grid[y][panjang - 1] = '|';
     }
     for (int x = 0; x < panjang; x++) grid[lebar - 1][x] = '=';
+	
+	//logic
+	
+    while (true) {
+    
+        int PasirsbX = rand() % panjang;
+        
+        if (grid[0][PasirsbX] == ' ') {
+            grid[0][PasirsbX] = 'o';
+            warnaGrid[0][PasirsbX] = warnaPasir[rand() % 5];
+        }
+        
+        
+        for (int y = lebar - 2; y >= 0; y--) { 
+            for (int x = 1; x < panjang-1; x++) {
+	
+                if (grid[y][x] == 'o') {
+                    if(grid[y+1][x] == ' '){
+                    	grid[y+1][x] = 'o';
+                    	warnaGrid[y+1][x] = warnaGrid[y][x];
+                    	grid[y][x] = ' ';
+					} else if (grid[y+1][x-1] == ' '){
+                	grid[y+1][x-1] = 'o';
+                	 warnaGrid[y + 1][x-1] = warnaGrid[y][x];
+                	grid[y][x] = ' ';
+				}
+				else if(grid[y+1][x+1] == ' '){
+					grid[y+1][x+1] = 'o';
+					 warnaGrid[y + 1][x+1] = warnaGrid[y][x];
+					grid[y][x] = ' ';
+				}
+                }
+              
+            }
+        }
+        bool cek = false;
+    	for(int y=0; y<lebar; y++){
+    		for(int x=0; x<panjang; x++){
+    			if(grid[y][x] == ' '){
+    				cek =true;
+    				break;
+				}
+			}if(cek){
+				break;
+			}
+		}
+		if(cek == false){
+			cout <<"Sudah Penuh!!";
+			return 0;
+		} 
 
+        system("cls");
 
 	
 for(int y = 0; y < lebar; y++){
